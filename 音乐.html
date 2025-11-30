@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音乐页面</title>
+    <style>
+        * {margin:0;padding:0;box-sizing:border-box;}
+        body {
+            min-height:100vh;
+            background:linear-gradient(135deg, #4facfe 0%, #ffe6f2 50%, #43e97b 100%);
+            border:3px solid #000;
+            position:relative;
+            padding:20px;
+            overflow-x: auto; /* 横向滚动显示所有卡片 */
+        }
+
+        /* 装饰元素 */
+        .cat-img {position:absolute;bottom: -15px;left: 5px;width:150px;height:150px;z-index:10;}
+        .cat-img1 {position:absolute;bottom: 100px;left: 15px;width:100px;height:100px;z-index:10;}
+        .folder-img {position:absolute;bottom: 140px;right: -15px;width: 150px;height: 150px;z-index:10;}
+        .folder-img1 {position:absolute;bottom: 20px;right: -20px;width: 100px;height: 100px;z-index:10;}
+
+        /* 音乐卡片容器：强制横向排列 */
+        .music-container {
+            display:inline-block;
+            white-space: nowrap; /* 不换行，横向排列 */
+            padding-bottom: 80px;
+        }
+
+        /* 音乐框架通用样式 */
+        .music-frame {
+            position:relative;
+            width:200px;
+            height:280px;
+            margin:20px;
+            display:inline-block;
+            border-radius:8px;
+            box-shadow:0 2px 5px rgba(0,0,0,0.1);
+            overflow:hidden;
+            background:linear-gradient(45deg, #e0f7fa, #b2ebf2);
+            transition:all 0.3s ease;
+            z-index:1;
+        }
+        .music-frame .music-title {
+            position:absolute;
+            top:10px;
+            left:0;
+            width:100%;
+            text-align:center;
+            color:#333;
+            font-size:16px;
+            font-weight:500;
+            z-index:2;
+        }
+        .music-frame img {
+            width:calc(100% - 8px);
+            height:calc(100% - 80px);
+            margin:4px;
+            object-fit:cover;
+            position:absolute;
+            top:35px;
+            left:0;
+            border-radius:4px;
+            z-index:1;
+        }
+        .music-frame audio {
+            position:absolute;
+            bottom:10px;
+            left:0;
+            width:100%;
+            padding:0 8px;
+            z-index:2;
+        }
+
+        /* 放大居中样式 */
+        .music-frame.active {
+            position:fixed;
+            top:50%;
+            left:50%;
+            transform:translate(-50%, -50%);
+            width:400px;
+            height:560px;
+            z-index:100;
+            box-shadow:0 0 30px rgba(0,0,0,0.3);
+        }
+        .music-frame.active .music-title {font-size:24px;top:20px;}
+        .music-frame.active img {height:calc(100% - 120px);top:50px;margin:8px;}
+        .music-frame.active audio {bottom:20px;padding:0 15px;}
+
+        /* 返回按钮 */
+        .back-btn {
+            display:none;
+            position:absolute;
+            top:15px;
+            right:15px;
+            padding:8px 15px;
+            background:rgba(255,255,255,0.8);
+            border:none;
+            border-radius:50px;
+            color:#333;
+            font-size:14px;
+            cursor:pointer;
+            z-index:3;
+        }
+        .music-frame.active .back-btn {display:block;}
+        .back-btn:hover {background:white;}
+
+        /* 返回主界面按钮 */
+        .back-home {
+            position:absolute;
+            bottom:20px;
+            right:20px;
+            padding:10px 20px;
+            background:#bde0fe;
+            color:#333;
+            text-decoration:none;
+            border-radius:8px;
+            border:1px solid #87cefa;
+            box-shadow:0 2px 4px rgba(0,0,0,0.1);
+            z-index:99;
+        }
+
+        /* 遮罩层 */
+        .mask {
+            display:none;
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.5);
+            z-index:90;
+        }
+        .mask.show {display:block;}
+    </style>
+</head>
+<body>
+    <div class="mask" id="mask"></div>
+
+    <!-- 装饰元素 -->
+    <img src="猫1.png" class="cat-img" alt="鲨鱼">
+    <img src="猫2.png" class="cat-img1" alt="猫">
+    <img src="紫藤花1.png" class="folder-img" alt="紫藤花1">
+    <img src="紫藤花2.png" class="folder-img1" alt="紫藤花2">
+
+    <!-- 5个音乐框架（完整无语法错误） -->
+    <div class="music-container">
+        <!-- 1. 多幸运 -->
+        <div class="music-frame" data-index="1">
+            <button class="back-btn">返回</button>
+            <div class="music-title">多幸运</div>
+            <img src="微信图片_2025-11-28_223616_207.png" alt="多幸运">
+            <audio controls loop>
+                <source src="多幸运（Live）.mp3" type="audio/mpeg">
+                您的浏览器不支持音频播放
+            </audio>
+        </div>
+
+        <!-- 2. 雨爱 -->
+        <div class="music-frame" data-index="2">
+            <button class="back-btn">返回</button>
+            <div class="music-title">雨爱</div>
+            <img src="微信图片_20251128223416_662_18.jpg" alt="雨爱">
+            <audio controls loop>
+                <source src="雨爱.mp3" type="audio/mpeg">
+                您的浏览器不支持音频播放
+            </audio>
+        </div>
+
+        <!-- 3. 心做 -->
+        <div class="music-frame" data-index="3">
+            <button class="back-btn">返回</button>
+            <div class="music-title">心做</div>
+            <img src="微信图片_2025-11-28_223637_680.png" alt="心做">
+            <audio controls loop>
+                <source src="心做（0.8）.mp3" type="audio/mpeg">
+                您的浏览器不支持音频播放
+            </audio>
+        </div>
+
+        <!-- 4. 敬请期待 -->
+        <div class="music-frame" data-index="4">
+            <button class="back-btn">返回</button>
+            <div class="music-title">晴天</div>
+            <img src="微信图片_20251128230904_667_18.jpg" alt="晴天">
+            <audio controls>
+                <source src="晴天.mp3" type="audio/mpeg">
+                您的浏览器不支持音频播放
+            </audio>
+        </div>
+
+        <!-- 5. 暂无内容 -->
+        <div class="music-frame" data-index="5">
+            <button class="back-btn">返回</button>
+            <div class="music-title">暂无其它内容...</div>
+            <img src="微信图片_2025-11-28_223106_863.png" alt="暂无其它内容...">
+            <audio controls>
+                <source src="#" type="audio/mpeg">
+                您的浏览器不支持音频播放
+            </audio>
+        </div>
+    </div>
+
+    <!-- 提示框JS（确保执行） -->
+    	<script>
+    	    // 页面加载后强制弹出提示
+    	    window.onload = function() {
+    	        setTimeout(() => {
+    	            const music = document.getElementById('music');
+    	            const isPlay = confirm("请您点击旁边的播放键来取消静音并开始播放音乐吧！");
+    	            if (isPlay) {
+    	                music.muted = false;
+    	                music.play().catch(err => alert("音乐播放失败，需要你手动点击一下播放控件哦~"));
+    	            } else {
+    	                if (window.opener) window.close();
+    	                else alert("播放取消，网页正常保持开启！你为什么取消播放难道是不喜欢吗？");
+    	            }
+    	        }, 500); // 延迟确保页面加载完成
+    	    };
+    	</script>
+    
+        <!-- 返回主界面按钮 -->
+        <a href="耿.html" class="back-home">返回主界面</a>
+
+    <script>
+        // 放大/还原逻辑
+        const musicFrames = document.querySelectorAll('.music-frame');
+        const mask = document.getElementById('mask');
+
+        musicFrames.forEach(frame => {
+            // 播放时放大
+            frame.querySelector('audio').addEventListener('play', () => {
+                // 第5个框架提示“暂无其它内容”
+                if (frame.dataset.index === '5') {
+                    alert('暂无其它内容...');
+                    frame.querySelector('audio').pause();
+                    return;
+                }
+                frame.classList.add('active');
+                mask.classList.add('show');
+            });
+
+            // 返回按钮还原
+            frame.querySelector('.back-btn').addEventListener('click', () => {
+                frame.classList.remove('active');
+                mask.classList.remove('show');
+                frame.querySelector('audio').pause();
+            });
+        });
+    </script>
+</body>
+</html>
